@@ -730,9 +730,10 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;min-he
 
   <!-- KPIs -->
   <div class="four-col" style="margin-bottom:18px;">
-    <div class="bal-card green"><div class="bal-label">Conservative total</div><div class="bal-value" id="pp-tc">—</div><div class="bal-sub">All entries, lower estimate</div></div>
-    <div class="bal-card blue"><div class="bal-label">Optimistic total</div><div class="bal-value" id="pp-to">—</div><div class="bal-sub">All entries, upper estimate</div></div>
-    <div class="bal-card green"><div class="bal-label">Committed</div><div class="bal-value" id="pp-com">—</div><div class="bal-sub">Conservative, committed only</div></div>
+    <div class="bal-card green"><div class="bal-label">AF Conservative</div><div class="bal-value" id="pp-tc">—</div><div class="bal-sub">Annual Fund, lower estimate</div></div>
+    <div class="bal-card blue"><div class="bal-label">AF Optimistic</div><div class="bal-value" id="pp-to">—</div><div class="bal-sub">Annual Fund, upper estimate</div></div>
+    <div class="bal-card green"><div class="bal-label">AF Committed</div><div class="bal-value" id="pp-com">—</div><div class="bal-sub">Conservative, committed only</div></div>
+    <div class="bal-card" style="border-top:3px solid var(--gold)"><div class="bal-label">Persistence Fund asks</div><div class="bal-value" style="color:var(--gold)" id="pp-pf">—</div><div class="bal-sub">PF total ask pipeline</div></div>
     <div class="bal-card" style="border-top:3px solid var(--red)"><div class="bal-label">Overdue asks</div><div class="bal-value" style="color:var(--red)" id="pp-ov">—</div><div class="bal-sub">Past expected month</div></div>
   </div>
 
@@ -1124,7 +1125,7 @@ let role=null, fcChart=null, pipF={lead:'all',type:'all',quarter:'all',est:'all'
 let S={
   chase:834117,debt:67078,chaseDate:'',
   mm1:544229,mm2:1127053,endowment:1492757,eai:103627,invDate:'',
-  expMonthly:[232893,254792,266483,332585,255230,234672,236984,266711,245901,314456,228487,187168],expFetchedAt:'seed',expManual:[null,null,null,null,null,null,null,null,null,null,null,null],
+  expMonthly:[213972,219719,208157,255780,210127,182029,200561,223754,198683,263425,176872,149856],expFetchedAt:'seed',expManual:[null,null,null,null,null,null,null,null,null,null,null,null],
   earnings:[{dt:"2026-09-30",liq:{src:"statement",dt:"2026-09-30",mm1p:1545.29,mm1y:16343.84,mm2p:3301.37,mm2y:36013.29},end:{src:"statement",dt:"2026-09-30",period:-25627.84,year:78890.28,pct:null,val:1492757.33}}],taxLog:[{mo:"July",fy:"2027",period:7232.66},{mo:"August",fy:"2027",period:7614.87},{mo:"September",fy:"2027",period:9686.96}],
   pipelineFetchedAt:null,
   wfLog:[{dt:'2026-08-01',acct:'endowment',val:1426000,ytdD:108000,ytdP:9.43,stocks:62,bonds:20,alts:18,cashMv:100000,plan:'Investing last $100K Sept 7th',notes:'Averaged $400K into managed account over 4 months. $200K already invested, $100K added today. Account lost $2K since June 5th board report.'}],
@@ -1521,9 +1522,11 @@ function renderPipeline(){
   const tc=S.pledges.reduce((a,p)=>a+p.con,0), to=S.pledges.reduce((a,p)=>a+p.opt,0);
   const comm=S.pledges.filter(p=>p.status==='Committed').reduce((a,p)=>a+p.con,0);
   const ov=S.pledges.filter(p=>p.mo&&p.status!=='Committed'&&p.status!=='Given'&&MOS.indexOf(p.mo)<MOS.indexOf(nm)).length;
+  const pfTotal=S.pledges.reduce((a,p)=>a+(p.pfAsk||0),0);
   document.getElementById('pp-tc').textContent=fmt(tc);
   document.getElementById('pp-to').textContent=fmt(to);
   document.getElementById('pp-com').textContent=fmt(comm);
+  if(document.getElementById('pp-pf')) document.getElementById('pp-pf').textContent=pfTotal>0?fmt(pfTotal):'—';
   document.getElementById('pp-ov').textContent=ov;
   const rows=filtered();
   document.getElementById('pf-c').textContent=fmtF(rows.reduce((a,p)=>a+p.con,0));
@@ -1538,9 +1541,10 @@ function renderPipeline(){
     const showOpt=estF==='all'||estF==='optimistic';
     const stBadge=p.status==='Given'?'b':p.status==='Committed'?'g':p.status==='Asked'?'y':'n';
     const notesTip=p.notes?`<span class="pip-note"><span class="pip-note-icon">?</span><span class="pip-note-box">${p.notes}</span></span>`:'';
+    const pfBadge=p.pfAsk>0?`<span class="badge y" title="Persistence Fund ask: ${fmtF(p.pfAsk)}${p.pfStatus?' · '+p.pfStatus:''}">PF ${fmtF(p.pfAsk)}</span>`:'';
     return`<div class="pip-grid" style="${od?'background:#FCEBEB':''}">
       <span style="font-size:12px;font-weight:500;">${p.donor||'—'}${notesTip}</span>
-      <span><span class="badge ${tC[p.type]||'n'}">${p.type}</span></span>
+      <span><span class="badge ${tC[p.type]||'n'}">${p.type}</span>${pfBadge}</span>
       <span style="color:${od?'#8B1A1A':'var(--ink)'};font-size:12px;">${p.mo||'—'}</span>
       <span><span class="badge ${lC[p.lead]||'n'}">${p.lead||'—'}</span></span>
       <span>${p.status?`<span class="badge ${stBadge}">${p.status}</span>`:''}</span>
@@ -1558,7 +1562,7 @@ function renderPipeline(){
 function getStartMoIdx(){var sel=document.getElementById('fc-start-mo');return sel?parseInt(sel.value):((new Date().getMonth()-6+12)%12);}
 function getVariance(){var el=document.getElementById('fc-variance');return el?1+(parseInt(el.value)/100):1.02;}
 function getEffectiveExpenses(){
-  var base=S.expMonthly&&S.expMonthly.length===12?S.expMonthly:[232893,254792,266483,332585,255230,234672,236984,266711,245901,314456,228487,187168];
+  var base=S.expMonthly&&S.expMonthly.length===12?S.expMonthly:[213972,219719,208157,255780,210127,182029,200561,223754,198683,263425,176872,149856];
   var v=getVariance();
   var man=S.expManual||[null,null,null,null,null,null,null,null,null,null,null,null];
   return base.map(function(b,i){return man[i]!=null?man[i]:Math.round(b*v);});
@@ -1893,22 +1897,31 @@ async function fetchPipeline(fromForecast){
     let hIdx=-1;
     for(let i=0;i<rows.length;i++){const r=rows[i];if(r.some(c=>(c||'').toLowerCase()==='type')&&r.some(c=>(c||'').toLowerCase().includes('conserv'))){hIdx=i;break;}}
     if(hIdx===-1) throw new Error('Header row not found. Expected columns: Type, Conserv.');
-    // Columns to ignore (0-indexed): A=0 only
-    const SKIP_COLS=new Set([0]);
-    const headers=rows[hIdx].map((c,i)=>SKIP_COLS.has(i)?'__skip__':(c||'').toLowerCase().trim());
-    const col=n=>headers.findIndex((h,i)=>!SKIP_COLS.has(i)&&h.includes(n));
-    // B=First Name, C=Last Name, E=Type, F=Month Expected, G=Lead
-    // J=Conservative, K=Optimistic, L=Asked(date), M=Committed(date), N=Given(date), O=Purpose, P=Notes
-    // D="First & Last Name" (full name), E=Type, F=Month, G=Lead
-    // H=M.Y. Status (text), I=M.Y. Dates (skip)
-    // J=Conserv, K=Optimistic, L=Asked(date), M=Commit(date), N=Given(date), O=Purpose, P=Notes
-    const iFullName=headers.indexOf('first & last nam')===-1?headers.findIndex(h=>h.includes('first')&&h.includes('last')):headers.indexOf('first & last nam');
+    // New column layout (0-indexed):
+    // A(0)=First Name, B(1)=Last Name, C(2)=skip, D(3)=Type, E(4)=Month Expected
+    // F(5)=Lead, G(6)=AF Method, H(7)=Multi-Yr Status, I(8)=Multi-Yr Dates
+    // J(9)=AF Conservative, K(10)=AF Optimistic, L(11)=AF Asked, M(12)=AF Committed
+    // N(13)=AF Given, O(14)=AF Purpose
+    // P(15)=PF Ask, Q(16)=PF Status, R(17)=PF Committed, S(18)=PF Lead, T(19)=PF Method
+    const headers=rows[hIdx].map(c=>(c||'').toLowerCase().trim());
+    const col=n=>headers.findIndex(h=>h.includes(n));
+    const iFirstName=col('first name')>=0?col('first name'):0;
+    const iLastName=col('last name')>=0?col('last name'):1;
     const iT=col('type'),iM=col('month'),iL=col('lead');
-    const iC=col('conserv'),iO=col('optimist');
-    const iAsked=col('asked'),iCommit=col('commit'),iGiven=col('given');
-    const iP=col('purpose'),iNotes=col('notes');
-    const iMYStatus=Math.max(col('m.y. status'),col('status'));
-    if(iT===-1||iC===-1||iO===-1) throw new Error('Required columns not found. Headers: '+headers.filter((_,i)=>!SKIP_COLS.has(i)).join(', '));
+    // AF columns — prefer "af conserv" / "af optimist"; fall back to plain for older sheets
+    const iC=col('af conserv')>=0?col('af conserv'):col('conserv');
+    const iO=col('af optimist')>=0?col('af optimist'):col('optimist');
+    const iAsked=col('af asked')>=0?col('af asked'):col('asked');
+    const iCommit=col('af commit')>=0?col('af commit'):col('commit');
+    const iGiven=col('af given')>=0?col('af given'):col('given');
+    const iP=col('af purpose')>=0?col('af purpose'):col('purpose');
+    // Multi-year status (H) and PF columns (P–T)
+    const iMYStatus=col('multi-yr status')>=0?col('multi-yr status'):Math.max(col('m.y. status'),col('multi'));
+    const iPFAsk=col('pf ask');
+    const iPFStatus=col('pf status');
+    const iPFCommit=col('pf commit');
+    const iPFLead=col('pf lead');
+    if(iT===-1||iC===-1||iO===-1) throw new Error('Required columns not found. Headers: '+headers.join(', '));
     const parse=v=>parseFloat((v||'0').replace(/[$,]/g,''))||0;
     const hasDate=v=>!!(v&&v.trim()&&v.trim()!=='FALSE'&&v.trim()!=='');
     const pledges=[];
@@ -1917,14 +1930,22 @@ async function fetchPipeline(fromForecast){
       if(!r||!r[iT]||!r[iT].trim()) continue;
       const t=r[iT].trim();
       if(t.toUpperCase()==='TYPE'||t.toUpperCase()==='TOTAL') continue;
+      // Build donor name from First Name + Last Name columns
+      const firstName=(iFirstName>=0&&r[iFirstName]?r[iFirstName]:'').trim();
+      const lastName=(iLastName>=0&&r[iLastName]?r[iLastName]:'').trim();
+      const donor=[firstName,lastName].filter(Boolean).join(' ');
+      // Determine AF status from date columns
       let status='';
       if(iGiven>=0&&hasDate(r[iGiven])) status='Given';
       else if(iCommit>=0&&hasDate(r[iCommit])) status='Committed';
       else if(iAsked>=0&&hasDate(r[iAsked])) status='Asked';
-      // Use col D (First & Last Name) as donor; fall back to M.Y. Status for text status if date cols empty
-      const donor=(iFullName>=0&&r[iFullName]?r[iFullName]:'').trim();
       if(!status&&iMYStatus>=0&&r[iMYStatus]&&r[iMYStatus].trim()) status=r[iMYStatus].trim();
-      pledges.push({donor,type:t,mo:(iM>=0&&r[iM]?r[iM]:'').trim(),lead:(iL>=0&&r[iL]?r[iL]:'').trim(),status,con:parse(r[iC]),opt:parse(r[iO]),pur:(iP>=0&&r[iP]?r[iP]:'').trim(),notes:(iNotes>=0&&r[iNotes]?r[iNotes]:'').trim()});
+      // PF (Persistence Fund) fields
+      const pfAsk=iPFAsk>=0?parse(r[iPFAsk]):0;
+      const pfStatus=(iPFStatus>=0&&r[iPFStatus]?r[iPFStatus]:'').trim();
+      const pfCommit=(iPFCommit>=0&&r[iPFCommit]?r[iPFCommit]:'').trim();
+      const pfLead=(iPFLead>=0&&r[iPFLead]?r[iPFLead]:'').trim();
+      pledges.push({donor,type:t,mo:(iM>=0&&r[iM]?r[iM]:'').trim(),lead:(iL>=0&&r[iL]?r[iL]:'').trim(),status,con:parse(r[iC]),opt:parse(r[iO]),pur:(iP>=0&&r[iP]?r[iP]:'').trim(),pfAsk,pfStatus,pfCommit,pfLead});
     }
     if(!pledges.length) throw new Error('No data rows found after header.');
     S.pledges=pledges; S.pipelineFetchedAt=new Date().toISOString();
