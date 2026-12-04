@@ -1755,6 +1755,23 @@ function printSummary(){
     +'<p class="rw-note">Runway = current cash &divide; avg monthly budget for that window. Liquid = Chase (net of debt) + WF reserves. Endowment column includes the board-designated account but accessing it requires a board vote.</p>'
     +'</div>'
 
+    // ── Persistence Fund ───────────────────────────────────────────
+    +(function(){
+      var pfAskTotal=S.pledges.reduce(function(a,p){return a+(p.pfAsk||0);},0);
+      var pfCommTotal=S.pledges.filter(function(p){return p.pfStatus&&p.pfStatus.toLowerCase().includes('commit');}).reduce(function(a,p){return a+(p.pfAsk||0);},0);
+      var pfCountAsked=S.pledges.filter(function(p){return p.pfAsk>0;}).length;
+      var pfCountCommit=S.pledges.filter(function(p){return p.pfStatus&&p.pfStatus.toLowerCase().includes('commit');}).length;
+      return '<div class="section">'
+        +'<div class="section-title">Persistence Fund &mdash; endowment-building initiative (not included in operating budget)</div>'
+        +(pfAskTotal>0
+          ? '<div class="row"><span class="label">Total ask pipeline ('+pfCountAsked+' prospect'+(pfCountAsked!==1?'s':'')+')</span><span class="value" style="color:#BF9000;">'+fmtF(pfAskTotal)+'</span></div>'
+            +'<div class="row"><span class="label">Committed ('+pfCountCommit+' gift'+(pfCountCommit!==1?'s':'')+')</span><span class="value" style="color:#BF9000;">'+fmtF(pfCommTotal)+'</span></div>'
+            +'<div class="row"><span class="label">Remaining asks (pledged, not yet committed)</span><span class="value gray">'+fmtF(pfAskTotal-pfCommTotal)+'</span></div>'
+          : '<div class="row"><span class="label">No Persistence Fund data &mdash; sync pipeline to load</span><span class="value gray">&mdash;</span></div>'
+        )
+        +'</div>';
+    }())
+
     // ── FY27 Budget ────────────────────────────────────────────────
     +'<div class="section">'
     +'<div class="section-title">FY27 Operating budget</div>'
