@@ -1146,23 +1146,32 @@ let S={
   pipelineFetchedAt:null,
   wfLog:[{dt:'2026-08-01',acct:'endowment',val:1426000,ytdD:108000,ytdP:9.43,stocks:62,bonds:20,alts:18,cashMv:100000,plan:'Investing last $100K Sept 7th',notes:'Averaged $400K into managed account over 4 months. $200K already invested, $100K added today. Account lost $2K since June 5th board report.'}],
   pledges:[
-    {donor:'',type:'Foundation',mo:'November',lead:'Alyson*',status:'',con:5000,opt:5000,pur:'Unrestricted',notes:''},
-    {donor:'',type:'Individual',mo:'November',lead:'Lucas',status:'',con:5000,opt:10000,pur:'Unrestricted',notes:''},
-    {donor:'',type:'Corporate',mo:'September',lead:'Elin',status:'',con:2500,opt:2500,pur:'Senior Program',notes:''},
-    {donor:'',type:'Foundation',mo:'December',lead:'Alyson*',status:'',con:0,opt:25000,pur:'Unrestricted',notes:''},
-    {donor:'',type:'Individual',mo:'May',lead:'Alyson*',status:'',con:2500,opt:2500,pur:'Unrestricted',notes:''},
-    {donor:'',type:'Foundation',mo:'January',lead:'Alyson*',status:'',con:5000,opt:5000,pur:'Unrestricted',notes:''},
-    {donor:'',type:'Individual',mo:'November',lead:'Lucas',status:'Committed',con:25000,opt:50000,pur:'Advising Program',notes:''},
-    {donor:'',type:'Individual',mo:'December',lead:'Lucas',status:'',con:100000,opt:100000,pur:'Unrestricted',notes:''},
-    {donor:'',type:'Corporate',mo:'December',lead:'Alyson*',status:'',con:10000,opt:15000,pur:'Fellowship',notes:''},
-    {donor:'',type:'Foundation',mo:'November',lead:'Elin',status:'',con:0,opt:10000,pur:'',notes:''},
-    {donor:'',type:'Individual',mo:'October',lead:'Lucas',status:'',con:10000,opt:10000,pur:'Unrestricted',notes:''},
-    {donor:'',type:'Foundation',mo:'December',lead:'Lucas',status:'',con:7000,opt:7000,pur:'Unrestricted',notes:''},
-    {donor:'',type:'Foundation',mo:'',lead:'Lucas',status:'Returner',con:37500,opt:37500,pur:'Persistence/Car',notes:''},
-    {donor:'',type:'Individual',mo:'December',lead:'Lucas',status:'',con:12000,opt:12000,pur:'Unrestricted',notes:''},
-    {donor:'',type:'Dividend',mo:'',lead:'Lucas',status:'',con:40000,opt:25000,pur:'',notes:''},
-    {donor:'',type:'Earned',mo:'',lead:'Elin',status:'',con:9000,opt:10000,pur:'',notes:''},
-    {donor:'',type:'Individual',mo:'January',lead:'Alyson*',status:'',con:10000,opt:10000,pur:'Unrestricted',notes:''},
+    // AF prospects (seed)
+    {donor:'',type:'Foundation',mo:'November',lead:'Alyson*',status:'',con:5000,opt:5000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Individual',mo:'November',lead:'Lucas',status:'',con:5000,opt:10000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Corporate',mo:'September',lead:'Elin',status:'',con:2500,opt:2500,pur:'Senior Program',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Foundation',mo:'December',lead:'Alyson*',status:'',con:0,opt:25000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Individual',mo:'May',lead:'Alyson*',status:'',con:2500,opt:2500,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Foundation',mo:'January',lead:'Alyson*',status:'',con:5000,opt:5000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Individual',mo:'November',lead:'Lucas',status:'Committed',con:25000,opt:50000,pur:'Advising Program',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Individual',mo:'December',lead:'Lucas',status:'',con:100000,opt:100000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Corporate',mo:'December',lead:'Alyson*',status:'',con:10000,opt:15000,pur:'Fellowship',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Foundation',mo:'November',lead:'Elin',status:'',con:0,opt:10000,pur:'',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Individual',mo:'October',lead:'Lucas',status:'',con:10000,opt:10000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Foundation',mo:'December',lead:'Lucas',status:'',con:7000,opt:7000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Foundation',mo:'',lead:'Lucas',status:'Returner',con:37500,opt:37500,pur:'Persistence/Car',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Individual',mo:'December',lead:'Lucas',status:'',con:12000,opt:12000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Dividend',mo:'',lead:'Lucas',status:'',con:40000,opt:25000,pur:'',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Earned',mo:'',lead:'Elin',status:'',con:9000,opt:10000,pur:'',pfAsk:0,pfStatus:'',notes:''},
+    {donor:'',type:'Individual',mo:'January',lead:'Alyson*',status:'',con:10000,opt:10000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+    // Persistence Fund prospects (seeded from FY27 Revenue tab)
+    {donor:'Halperin',type:'Individual',mo:'',lead:'Lucas',status:'',con:0,opt:0,pur:'',pfAsk:15000,pfStatus:'To Be Asked',notes:'PF'},
+    {donor:'Reilly',type:'Individual',mo:'',lead:'Lucas',status:'',con:0,opt:0,pur:'',pfAsk:25000,pfStatus:'To Be Asked',notes:'PF'},
+    {donor:'Arguetty',type:'Individual',mo:'',lead:'Lucas',status:'Committed',con:0,opt:0,pur:'',pfAsk:50000,pfStatus:'Committed',notes:'PF'},
+    {donor:'Lamar',type:'Individual',mo:'',lead:'Lucas',status:'Committed',con:0,opt:0,pur:'',pfAsk:500000,pfStatus:'Committed',notes:'PF'},
+    {donor:'McKay',type:'Individual',mo:'',lead:'Lucas',status:'',con:0,opt:0,pur:'',pfAsk:500000,pfStatus:'Ask Made',notes:'PF'},
+    {donor:'Bree & Lucas Spielfogel',type:'Individual',mo:'',lead:'Lucas',status:'Committed',con:0,opt:0,pur:'',pfAsk:100000,pfStatus:'Committed',notes:'PF'},
+    {donor:'Temple',type:'Individual',mo:'',lead:'Lucas',status:'',con:0,opt:0,pur:'',pfAsk:15000,pfStatus:'To Be Asked',notes:'PF'},
   ]
 };
 
@@ -1366,7 +1375,34 @@ function saveWFLog(){
 function addPledge(){S.pledges.push({donor:(document.getElementById('na-donor')||{value:''}).value,type:document.getElementById('na-type').value,mo:document.getElementById('na-mo').value,lead:document.getElementById('na-lead').value,status:document.getElementById('na-status').value,con:+document.getElementById('na-con').value||0,opt:+document.getElementById('na-opt').value||0,pur:document.getElementById('na-pur').value,notes:''});save();renderPipeline();}
 function delPledge(i){S.pledges.splice(i,1);save();renderPipeline();}
 function delWF(i){if(confirm('Remove this log entry?')){S.wfLog.splice(i,1);save();renderWFLog();updateInvPage();}}
-function resetPipeline(){if(!confirm('Reset pipeline to default seed data?'))return;S.pledges=[{donor:'',type:'Foundation',mo:'November',lead:'Alyson*',status:'',con:5000,opt:5000,pur:'Unrestricted',notes:''},{donor:'',type:'Individual',mo:'November',lead:'Lucas',status:'',con:5000,opt:10000,pur:'Unrestricted',notes:''},{donor:'',type:'Corporate',mo:'September',lead:'Elin',status:'',con:2500,opt:2500,pur:'Senior Program',notes:''},{donor:'',type:'Foundation',mo:'December',lead:'Alyson*',status:'',con:0,opt:25000,pur:'Unrestricted',notes:''},{donor:'',type:'Individual',mo:'May',lead:'Alyson*',status:'',con:2500,opt:2500,pur:'Unrestricted',notes:''},{donor:'',type:'Foundation',mo:'January',lead:'Alyson*',status:'',con:5000,opt:5000,pur:'Unrestricted',notes:''},{donor:'',type:'Individual',mo:'November',lead:'Lucas',status:'Committed',con:25000,opt:50000,pur:'Advising Program',notes:''},{donor:'',type:'Individual',mo:'December',lead:'Lucas',status:'',con:100000,opt:100000,pur:'Unrestricted',notes:''},{donor:'',type:'Corporate',mo:'December',lead:'Alyson*',status:'',con:10000,opt:15000,pur:'Fellowship',notes:''},{donor:'',type:'Foundation',mo:'November',lead:'Elin',status:'',con:0,opt:10000,pur:'',notes:''},{donor:'',type:'Individual',mo:'October',lead:'Lucas',status:'',con:10000,opt:10000,pur:'Unrestricted',notes:''},{donor:'',type:'Foundation',mo:'December',lead:'Lucas',status:'',con:7000,opt:7000,pur:'Unrestricted',notes:''},{donor:'',type:'Foundation',mo:'',lead:'Lucas',status:'Returner',con:37500,opt:37500,pur:'Persistence/Car',notes:''},{donor:'',type:'Individual',mo:'December',lead:'Lucas',status:'',con:12000,opt:12000,pur:'Unrestricted',notes:''},{donor:'',type:'Dividend',mo:'',lead:'Lucas',status:'',con:40000,opt:25000,pur:'',notes:''},{donor:'',type:'Earned',mo:'',lead:'Elin',status:'',con:9000,opt:10000,pur:'',notes:''},{donor:'',type:'Individual',mo:'January',lead:'Alyson*',status:'',con:10000,opt:10000,pur:'Unrestricted',notes:''}];save();renderPipeline();updateDash();}
+function resetPipeline(){if(!confirm('Reset pipeline to default seed data?'))return;S.pledges=[
+// ── AF prospects (seed) ──
+{donor:'',type:'Foundation',mo:'November',lead:'Alyson*',status:'',con:5000,opt:5000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Individual',mo:'November',lead:'Lucas',status:'',con:5000,opt:10000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Corporate',mo:'September',lead:'Elin',status:'',con:2500,opt:2500,pur:'Senior Program',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Foundation',mo:'December',lead:'Alyson*',status:'',con:0,opt:25000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Individual',mo:'May',lead:'Alyson*',status:'',con:2500,opt:2500,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Foundation',mo:'January',lead:'Alyson*',status:'',con:5000,opt:5000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Individual',mo:'November',lead:'Lucas',status:'Committed',con:25000,opt:50000,pur:'Advising Program',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Individual',mo:'December',lead:'Lucas',status:'',con:100000,opt:100000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Corporate',mo:'December',lead:'Alyson*',status:'',con:10000,opt:15000,pur:'Fellowship',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Foundation',mo:'November',lead:'Elin',status:'',con:0,opt:10000,pur:'',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Individual',mo:'October',lead:'Lucas',status:'',con:10000,opt:10000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Foundation',mo:'December',lead:'Lucas',status:'',con:7000,opt:7000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Foundation',mo:'',lead:'Lucas',status:'Returner',con:37500,opt:37500,pur:'Persistence/Car',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Individual',mo:'December',lead:'Lucas',status:'',con:12000,opt:12000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Dividend',mo:'',lead:'Lucas',status:'',con:40000,opt:25000,pur:'',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Earned',mo:'',lead:'Elin',status:'',con:9000,opt:10000,pur:'',pfAsk:0,pfStatus:'',notes:''},
+{donor:'',type:'Individual',mo:'January',lead:'Alyson*',status:'',con:10000,opt:10000,pur:'Unrestricted',pfAsk:0,pfStatus:'',notes:''},
+// ── Persistence Fund prospects (seeded from FY27 Revenue tab) ──
+{donor:'Halperin',type:'Individual',mo:'',lead:'Lucas',status:'',con:0,opt:0,pur:'',pfAsk:15000,pfStatus:'To Be Asked',notes:'PF'},
+{donor:'Reilly',type:'Individual',mo:'',lead:'Lucas',status:'',con:0,opt:0,pur:'',pfAsk:25000,pfStatus:'To Be Asked',notes:'PF'},
+{donor:'Arguetty',type:'Individual',mo:'',lead:'Lucas',status:'Committed',con:0,opt:0,pur:'',pfAsk:50000,pfStatus:'Committed',notes:'PF'},
+{donor:'Lamar',type:'Individual',mo:'',lead:'Lucas',status:'Committed',con:0,opt:0,pur:'',pfAsk:500000,pfStatus:'Committed',notes:'PF'},
+{donor:'McKay',type:'Individual',mo:'',lead:'Lucas',status:'',con:0,opt:0,pur:'',pfAsk:500000,pfStatus:'Ask Made',notes:'PF'},
+{donor:'Bree & Lucas Spielfogel',type:'Individual',mo:'',lead:'Lucas',status:'Committed',con:0,opt:0,pur:'',pfAsk:100000,pfStatus:'Committed',notes:'PF'},
+{donor:'Temple',type:'Individual',mo:'',lead:'Lucas',status:'',con:0,opt:0,pur:'',pfAsk:15000,pfStatus:'To Be Asked',notes:'PF'}
+];save();renderPipeline();updateDash();}
 
 // ── REFRESH ALL ───────────────────────────────────────────────────────
 function refreshAll(){updateDash();updateCashPage();updateInvPage();renderPipeline();renderWFLog();updateFC();}
