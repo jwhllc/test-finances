@@ -306,6 +306,13 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;min-he
       <div class="bal-value" id="d-end">—</div>
       <div class="bal-sub"></div><div class="bal-note">Last entered — not live. Update on Investments tab.</div>
     </div>
+    <div class="bal-card gold">
+      <div class="bal-label">Persistence Fund pipeline
+        <div class="tip-wrap"><span class="tip-icon">?</span><div class="tip-box">Total ask amount for Persistence Fund prospects in the pipeline. PF is a separate endowment-building initiative — gifts committed here are tracked separately from Annual Fund. Sync the pipeline tab to update.</div></div>
+      </div>
+      <div class="bal-value" id="d-pf-ask">—</div>
+      <div class="bal-sub" id="d-pf-sub">Sync pipeline to load</div>
+    </div>
   </div>
 
   <!-- Total row -->
@@ -326,6 +333,15 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;min-he
       </div>
       <div>
         <div class="total-value" id="d-total-all">—</div>
+      </div>
+    </div>
+    <div class="total-card" style="background:var(--gold-bg,#FFF8E7);border:.5px solid var(--gold,#D4A017);">
+      <div>
+        <div class="total-label" style="color:var(--gold,#D4A017);">Persistence Fund committed</div>
+        <div class="total-note">PF gifts with Committed status</div>
+      </div>
+      <div>
+        <div class="total-value" style="color:var(--gold,#D4A017);" id="d-pf-comm">—</div>
       </div>
     </div>
   </div>
@@ -1391,6 +1407,13 @@ function updateDash(){
   document.getElementById('d-months').textContent=Math.max(0,lm).toFixed(1);
   if(S.chaseDate) document.getElementById('d-chase-dt').textContent='As of '+new Date(S.chaseDate+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   ['chase','mm','all'].forEach((k,i)=>{const v=[cm,lm,tm][i];document.getElementById('rc-'+k).textContent=v.toFixed(1)+' mo';document.getElementById('rcf-'+k).style.width=Math.min(100,v/max*100)+'%';});
+  // Persistence Fund KPIs on main dashboard
+  const pfAskTotal=S.pledges.reduce((a,p)=>a+(p.pfAsk||0),0);
+  const pfCommTotal=S.pledges.filter(p=>p.pfStatus&&p.pfStatus.toLowerCase().includes('commit')).reduce((a,p)=>a+(p.pfAsk||0),0);
+  const pfCountAsked=S.pledges.filter(p=>p.pfAsk>0).length;
+  if(document.getElementById('d-pf-ask')) document.getElementById('d-pf-ask').textContent=pfAskTotal>0?fmt(pfAskTotal):'—';
+  if(document.getElementById('d-pf-sub')) document.getElementById('d-pf-sub').textContent=pfAskTotal>0?(pfCountAsked+' prospect'+(pfCountAsked!==1?'s':'')):'Sync pipeline to load';
+  if(document.getElementById('d-pf-comm')) document.getElementById('d-pf-comm').textContent=pfCommTotal>0?fmt(pfCommTotal):'—';
   // Pipeline bar
   const tc=S.pledges.reduce((a,p)=>a+p.con,0), to=S.pledges.reduce((a,p)=>a+p.opt,0);
   const pipeMax=Math.max(to,1);
