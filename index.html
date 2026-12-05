@@ -1141,7 +1141,7 @@ let role=null, fcChart=null, pipF={lead:'all',type:'all',quarter:'all',est:'all'
 let S={
   chase:834117,debt:67078,chaseDate:'',
   mm1:544229,mm2:1127053,endowment:1492757,eai:103627,invDate:'',
-  expMonthly:[213972,219719,208157,255780,210127,182029,200561,223754,198683,263425,176872,149856],expFetchedAt:'seed',expManual:[null,null,null,null,null,null,null,null,null,null,null,null],
+  expMonthly:[213972,219719,208157,255780,210127,182029,200561,223754,198683,263425,176872,149856],expAnnualTotal:2829790,expFetchedAt:'seed',expManual:[null,null,null,null,null,null,null,null,null,null,null,null],
   earnings:[{dt:"2026-09-30",liq:{src:"statement",dt:"2026-09-30",mm1p:1545.29,mm1y:16343.84,mm2p:3301.37,mm2y:36013.29},end:{src:"statement",dt:"2026-09-30",period:-25627.84,year:78890.28,pct:null,val:1492757.33}}],taxLog:[{mo:"July",fy:"2027",period:7232.66},{mo:"August",fy:"2027",period:7614.87},{mo:"September",fy:"2027",period:9686.96}],
   pipelineFetchedAt:null,
   wfLog:[{dt:'2026-08-01',acct:'endowment',val:1426000,ytdD:108000,ytdP:9.43,stocks:62,bonds:20,alts:18,cashMv:100000,plan:'Investing last $100K Sept 7th',notes:'Averaged $400K into managed account over 4 months. $200K already invested, $100K added today. Account lost $2K since June 5th board report.'}],
@@ -1676,7 +1676,8 @@ function printSummary(){
   var remMonths=12-fyNow;var remSum=0;
   for(var i=0;i<remMonths;i++)remSum+=expenses[(fyNow+i)%12];
   var remBurn=Math.round(remSum/remMonths);
-  var annTotal=expenses.reduce(function(a,b){return a+b;},0);
+  // Use the authoritative FY27 Total from the sheet if available; otherwise sum the monthly array
+  var annTotal=S.expAnnualTotal>0?S.expAnnualTotal:expenses.reduce(function(a,b){return a+b;},0);
   var netChase=S.chase-S.debt, liq=S.mm1+S.mm2;
   var netLiq=netChase+liq, netAll=netChase+liq+S.endowment;
   var today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
@@ -2046,7 +2047,12 @@ async function fetchExpenses(){
     if(!totRow) throw new Error('TOTALS row not found. Last cells: '+firstCols.slice(-5).filter(Boolean).join(' | '));
     const parse=v=>parseFloat((v||'0').replace(/[$,]/g,''))||0;
     const monthly=totRow.slice(1,13).map(parse);
-    S.expMonthly=monthly; S.expTotal=monthly.reduce((a,b)=>a+b,0); S.expFetchedAt=new Date().toISOString();
+    S.expMonthly=monthly; S.expTotal=monthly.reduce((a,b)=>a+b,0);
+    // Also capture the FY27 Total column (col 13) if present — this is the authoritative annual figure
+    const fyTotalRaw=totRow[13]||totRow[14]||'';
+    const fyTotal=parseFloat(fyTotalRaw.replace(/[$,]/g,''))||0;
+    if(fyTotal>0) S.expAnnualTotal=fyTotal;
+    S.expFetchedAt=new Date().toISOString();
     save(); updateFC();
     const total=monthly.reduce((a,b)=>a+b,0);
     const top3=monthly.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v).slice(0,3).map(x=>FY_MOS[x.i].slice(0,3)+'('+fmt(x.v)+')').join(' · ');
